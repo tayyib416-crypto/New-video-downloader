@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qazi TikTok Video Downloader</title>
+  <!-- Nice Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #ffffff;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Moving Title Wrapper */
+    .title-wrapper {
+      width: 100%;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .moving-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      white-space: nowrap;
+      display: inline-block;
+      background: linear-gradient(90deg, #00f2ea, #ff0050, #00f2ea);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: moveTitle 8s linear infinite, gradientShine 3s linear infinite;
+    }
+
+    @keyframes moveTitle {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    @keyframes gradientShine {
+      to { background-position: 200% center; }
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #d1d5db;
+      margin-bottom: 30px;
+    }
+
+    /* Input Area */
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .url-input {
+      width: 100%;
+      padding: 16px 90px 16px 18px;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .url-input:focus {
+      border-color: #00f2ea;
+    }
+
+    .url-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .paste-btn {
+      position: absolute;
+      right: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .paste-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Download Button */
+    .download-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff0050, #00f2ea);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 8px 20px rgba(255, 0, 80, 0.3);
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(0, 242, 234, 0.35);
+    }
+
+    .download-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Status & Result Box */
+    .status {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      min-height: 24px;
+    }
+
+    .error { color: #ff6b6b; }
+    .success { color: #00f2ea; }
+
+    .result-box {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .result-box video {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      background: #000;
+    }
+
+    .save-link {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #00c853;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+
+    .save-link:hover {
+      background: #00e676;
+    }
+
+    @media (max-width: 500px) {
+      .moving-title { font-size: 1.5rem; }
+      .container { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Animated Moving Title -->
+    <div class="title-wrapper">
+      <h1 class="moving-title">Qazi Tiktok video downloader</h1>
+    </div>
+    <p class="subtitle">Paste a TikTok video link below to download without watermark</p>
+
+    <!-- URL Input Box -->
+    <div class="input-group">
+      <input
+        type="url"
+        id="tiktokUrl"
+        class="url-input"
+        placeholder="Paste TikTok video URL here..."
+      />
+      <button type="button" class="paste-btn" id="pasteBtn">Paste</button>
+    </div>
+
+    <!-- Download Button -->
+    <button type="button" class="download-btn" id="downloadBtn">
+      Download Without Watermark
+    </button>
+
+    <!-- Status Message -->
+    <div class="status" id="statusMsg"></div>
+
+    <!-- Video Preview & Final Download Link -->
+    <div class="result-box" id="resultBox">
+      <video id="videoPreview" controls></video>
+      <a id="finalDownloadLink" class="save-link" href="#" target="_blank" download="qazi-tiktok-video.mp4">
+        Save Video (No Watermark)
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const urlInput = document.getElementById('tiktokUrl');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const resultBox = document.getElementById('resultBox');
+    const videoPreview = document.getElementById('videoPreview');
+    const finalDownloadLink = document.getElementById('finalDownloadLink');
+
+    // Paste from clipboard button
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        urlInput.value = text;
+        statusMsg.textContent = '';
+      } catch (err) {
+        statusMsg.textContent = 'Could not access clipboard. Please paste manually.';
+        statusMsg.className = 'status error';
+      }
+    });
+
+    // Download button handler
+    downloadBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+
+      // Basic validation
+      if (!url || (!url.includes('tiktok.com') && !url.includes('vm.tiktok.com'))) {
+        statusMsg.textContent = 'Please enter a valid TikTok video URL.';
+        statusMsg.className = 'status error';
+        return;
+      }
+
+      downloadBtn.disabled = true;
+      statusMsg.textContent = 'Fetching video without watermark...';
+      statusMsg.className = 'status';
+      resultBox.style.display = 'none';
+
+      try {
+        /*
+         * IMPORTANT: Browsers cannot strip watermarks or bypass TikTok CORS directly.
+         * Replace the endpoint below with your own backend API (e.g., Node.js/Python)
+         * or a RapidAPI / third-party TikTok no-watermark API endpoint.
+         *
+         * Expected JSON response format:
+         * { "videoUrl": "https://direct-link-to-video-no-watermark.mp4" }
+         */
+        const apiEndpoint = `https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`;
+        const response = await fetch(apiEndpoint);
+        const data = await response.json();
+
+        if (data && data.data && data.data.play) {
+          const noWatermarkUrl = data.data.play;
+          videoPreview.src = noWatermarkUrl;
+          finalDownloadLink.href = noWatermarkUrl;
+          resultBox.style.display = 'block';
+          statusMsg.textContent = 'Video ready! Click "Save Video" below.';
+          statusMsg.className = 'status success';
+        } else {
+          throw new Error('Video not found or private.');
+        }
+      } catch (error) {
+        statusMsg.textContent = 'Error fetching video. Please check the link or API status.';
+        statusMsg.className = 'status error';
+      } finally {
+        downloadBtn.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
